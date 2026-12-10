@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "$n=2$: $T_{-r}(2,2)=1>0$ (boundary entry). $r=3$ included; $a_4=2r(r-3)+3\\ge3$.\n\nRetained upstream correspondence argument: Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+      "clause": "curated-target",
+      "conclusion": "$T_{-r}(n,2)>0$.\n\nRetained upstream correspondence argument: Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+      "definitions": "$T_m(n,k)$ is the step-$m$ triangle: $T_m(n,1)=T_m(n,n)=1$, and $T_m(n,k)=(m(n-k)+1)T_m(n-1,k-1)+(m(k-1)+1)T_m(n-1,k)$ for $1<k<n$.\n\nRetained upstream correspondence argument: Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+      "dependencies": "Second-column recurrence $a_{n+1}=1-r(n-1)+(1-r)a_n$ and two-step form $a_{n+2}=(r-1)^2a_n+r(r-2)n+2-r^2$ derived from the defining recurrence.\n\nRetained upstream correspondence argument: Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+      "hypotheses": "$r\\ge3$, $n\\ge2$ even.\n\nRetained upstream correspondence argument: Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+      "nonvacuity": "E.g. $r=3$, $n=4$: $a_4=3$; $n=6$: $T_{-3}(6,2)=17$.\n\nRetained upstream correspondence argument: Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+      "quantifiers": "For all real $r\\ge3$ and all even $n\\ge2$: $T_{-r}(n,2)>0$.\n\nRetained upstream correspondence argument: Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+      "scope_and_credit": "Original curated target direct-6f1e19ec9c291cfbf0ca7b03 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted. Proved by Haobo Ma and Wenlin Zhang.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6e50628127cd9862a668d4cd62e2dabc8868abd63d029e4e055b6d69248fec8",
+  "repository": "lean4human/L4H-20261210-165617-3F16-Positivity-of-the-second-column-in-even-rows-of-Eulerian-triang",
+  "reviewer_operation": "site-review-9LdSPl1GxEozpYEZHtiISVJGD-v6zvJ6Ahh3pKxpA70",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Reused the existing Mathesis independent curation audit verbatim; no fresh model review. Catalog 2838b61da750ff9edcd5bf2c72e3ce3acaa4d6c6 prepared-batch/chen-chen-step-m-eulerian-parity-positivity.json, original source 5e6b50fb67533d9e4dbd25f0b023f2d046681c36 at quote_1: bytes 3298..3354 sha256 da81e90d4973d0cc51461f96bf529b6a2dd855b44e7c07b291345c98193ac69e, Target ae5b7da6f4ad7a401b85ac3d6e48c7e7b669a88deb3bb7170c4d9e71a5f0194f. Upstream audit 4dd992bda40e32b7026cd121cbf8e7169573f03757e7ddae7c5d64375f2a66a9. Source and Target bytes and bilingual statements match the receiver frozen version. Existing audit argument: Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+  "source_digest": "e9441c5e0ab5e6ea2fcb8b7361f83decc565c5e85ebf0fbd01bcfea04064c113",
+  "target_id": "proposition"
+}
