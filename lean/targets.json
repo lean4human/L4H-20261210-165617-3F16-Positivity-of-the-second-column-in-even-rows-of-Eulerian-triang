@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165617-3F16-Positivity-of-the-second-column-in-even-rows-of-Eulerian-triang",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Here $T_m(n,k)$ is the step-$m$ triangle: $T_m(n,1)=T_m(n,n)=1$ and, for $1<k<n$, $T_m(n,k)=(m(n-k)+1)T_m(n-1,k-1)+(m(k-1)+1)T_m(n-1,k)$. For every real $r\\ge3$ and every even $n\\ge2$, $T_{-r}(n,2)>0$.",
+          "title": "Positivity of the second column in even rows of Eulerian triangles with sufficiently negative step",
+          "value": "The second entry of each row is where the sign propagation in the main theorem needs separate control, so it is isolated as a lemma.\n\nWriting $a_n=T_{-r}(n,2)$, the defining recurrence gives $a_{n+1}=1-r(n-1)+(1-r)a_n$ and the two-step form $a_{n+2}=(r-1)^2a_n+r(r-2)n+2-r^2$. Induction over even $n$ starting from $a_2=1$ then gives positivity."
+        },
+        "zh": {
+          "statement": "这里 $T_m(n,k)$ 是步长为 $m$ 的三角：$T_m(n,1)=T_m(n,n)=1$，且对 $1<k<n$ 有 $T_m(n,k)=(m(n-k)+1)T_m(n-1,k-1)+(m(k-1)+1)T_m(n-1,k)$。对每个实数 $r\\ge3$ 与每个偶数 $n\\ge2$，有 $T_{-r}(n,2)>0$。",
+          "title": "步长不大于负三的欧拉三角偶数行第二列的正性",
+          "value": "每行第二项是主定理的符号传递中需要单独控制的位置，因此单独作为引理。\n\n记 $a_n=T_{-r}(n,2)$，由定义递推得 $a_{n+1}=1-r(n-1)+(1-r)a_n$ 以及两步形式 $a_{n+2}=(r-1)^2a_n+r(r-2)n+2-r^2$。从 $a_2=1$ 出发对偶数 $n$ 归纳即得正性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 74",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang.",
+        "revision": "db1740fb11463b9cc4b15bbbf44332bc45fe3d13",
+        "sha256": "e9441c5e0ab5e6ea2fcb8b7361f83decc565c5e85ebf0fbd01bcfea04064c113"
+      },
+      "state": "preparing",
+      "target_digest": "ae5b7da6f4ad7a401b85ac3d6e48c7e7b669a88deb3bb7170c4d9e71a5f0194f"
+    }
+  }
 }
