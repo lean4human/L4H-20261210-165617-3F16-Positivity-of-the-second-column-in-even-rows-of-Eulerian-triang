@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $T_m(n,k)$ is the step-$m$ triangle: $T_m(n,1)=T_m(n,n)=1$ and, for $1<k<n$, $T_m(n,k)=(m(n-k)+1)T_m(n-1,k-1)+(m(k-1)+1)T_m(n-1,k)$. For every real $r\\ge3$ and every even $n\\ge2$, $T_{-r}(n,2)>0$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Step-m Eulerian triangle T_m(n,k), note.tex eqs. (boundary),(recurrence):\n-- T_m(n,1)=T_m(n,n)=1 (n ≥ 1) and, for 1<k<n,\n-- T_m(n,k) = (m(n-k)+1) T_m(n-1,k-1) + (m(k-1)+1) T_m(n-1,k).\n-- Values outside the triangle 1 ≤ k ≤ n are set to 0 and never used inside it.\ndef stepEulerT {R : Type*} [CommRing R] (m : R) : ℕ → ℕ → R\n  | 0, _ => 0\n  | n + 1, k =>\n    if k < 1 ∨ n + 1 < k then 0\n    else if k = 1 ∨ k = n + 1 then 1\n    else (m * (((n + 1 : ℕ) : R) - (k : R)) + 1) * stepEulerT m n (k - 1)\n      + (m * ((k : R) - 1) + 1) * stepEulerT m n k\n\n-- Lemma 2 (lem:second): second column positive in even rows for r ≥ 3.\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℝ, 3 ≤ r → ∀ n : ℕ, 2 ≤ n → Even n → 0 < stepEulerT (-r) n 2\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-db1740fb11463b9cc4b15bbbf44332bc45fe3d13",
+  "reading": {
+    "en": {
+      "contribution": "Writing $a_n=T_{-r}(n,2)$, the defining recurrence gives $a_{n+1}=1-r(n-1)+(1-r)a_n$ and the two-step form $a_{n+2}=(r-1)^2a_n+r(r-2)n+2-r^2$. Induction over even $n$ starting from $a_2=1$ then gives positivity.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang.",
+      "motivation": "The second entry of each row is where the sign propagation in the main theorem needs separate control, so it is isolated as a lemma.",
+      "statement": "Here $T_m(n,k)$ is the step-$m$ triangle: $T_m(n,1)=T_m(n,n)=1$ and, for $1<k<n$, $T_m(n,k)=(m(n-k)+1)T_m(n-1,k-1)+(m(k-1)+1)T_m(n-1,k)$. For every real $r\\ge3$ and every even $n\\ge2$, $T_{-r}(n,2)>0$.",
+      "title": "Positivity of the second column in even rows of Eulerian triangles with sufficiently negative step"
+    },
+    "zh": {
+      "contribution": "记 $a_n=T_{-r}(n,2)$，由定义递推得 $a_{n+1}=1-r(n-1)+(1-r)a_n$ 以及两步形式 $a_{n+2}=(r-1)^2a_n+r(r-2)n+2-r^2$。从 $a_2=1$ 出发对偶数 $n$ 归纳即得正性。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。",
+      "motivation": "每行第二项是主定理的符号传递中需要单独控制的位置，因此单独作为引理。",
+      "statement": "这里 $T_m(n,k)$ 是步长为 $m$ 的三角：$T_m(n,1)=T_m(n,n)=1$，且对 $1<k<n$ 有 $T_m(n,k)=(m(n-k)+1)T_m(n-1,k-1)+(m(k-1)+1)T_m(n-1,k)$。对每个实数 $r\\ge3$ 与每个偶数 $n\\ge2$，有 $T_{-r}(n,2)>0$。",
+      "title": "步长不大于负三的欧拉三角偶数行第二列的正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165617-3F16-Positivity-of-the-second-column-in-even-rows-of-Eulerian-triang",
+  "review_scope": {
+    "boundary_cases": "$n=2$: $T_{-r}(2,2)=1>0$ (boundary entry). $r=3$ included; $a_4=2r(r-3)+3\\ge3$.",
+    "correspondence": {
+      "conclusion": "$T_{-r}(n,2)>0$.",
+      "correspondence": "Lemma 2 says 'For r≥3, T_{-r}(n,2)>0 whenever n≥2 is even.' The Lean statement is ∀ r:ℝ, 3≤r → ∀ n, 2≤n → Even n → 0 < stepEulerT (-r) n 2, which is the same thing. Taking r real follows the paper's real-parameter setting in Theorem 1. The case n=2 is the boundary value 1, as in the source.",
+      "definitions": "$T_m(n,k)$ is the step-$m$ triangle: $T_m(n,1)=T_m(n,n)=1$, and $T_m(n,k)=(m(n-k)+1)T_m(n-1,k-1)+(m(k-1)+1)T_m(n-1,k)$ for $1<k<n$.",
+      "hypotheses": "$r\\ge3$, $n\\ge2$ even.",
+      "reviewer": "site-review-9LdSPl1GxEozpYEZHtiISVJGD-v6zvJ6Ahh3pKxpA70",
+      "scope": "Original curated target direct-6f1e19ec9c291cfbf0ca7b03 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Here $T_m(n,k)$ is the step-$m$ triangle: $T_m(n,1)=T_m(n,n)=1$ and, for $1<k<n$, $T_m(n,k)=(m(n-k)+1)T_m(n-1,k-1)+(m(k-1)+1)T_m(n-1,k)$. For every real $r\\ge3$ and every even $n\\ge2$, $T_{-r}(n,2)>0$."
+    },
+    "dependencies": "Second-column recurrence $a_{n+1}=1-r(n-1)+(1-r)a_n$ and two-step form $a_{n+2}=(r-1)^2a_n+r(r-2)n+2-r^2$ derived from the defining recurrence.",
+    "domains": "$r\\in\\mathbb R$ (the note works with real $r$ throughout, Theorem 1 uses real $r\\ge3$); $n\\in\\mathbb N$.",
+    "nonvacuity": "E.g. $r=3$, $n=4$: $a_4=3$; $n=6$: $T_{-3}(6,2)=17$.",
+    "preparer": "site-publication-db1740fb11463b9cc4b15bbbf44332bc45fe3d13",
+    "reviewer": "site-review-9LdSPl1GxEozpYEZHtiISVJGD-v6zvJ6Ahh3pKxpA70",
+    "source_sha256": "e9441c5e0ab5e6ea2fcb8b7361f83decc565c5e85ebf0fbd01bcfea04064c113",
+    "target_digest": "ae5b7da6f4ad7a401b85ac3d6e48c7e7b669a88deb3bb7170c4d9e71a5f0194f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 74",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang.",
+    "revision": "db1740fb11463b9cc4b15bbbf44332bc45fe3d13",
+    "sha256": "e9441c5e0ab5e6ea2fcb8b7361f83decc565c5e85ebf0fbd01bcfea04064c113"
+  },
+  "source_digest": "e9441c5e0ab5e6ea2fcb8b7361f83decc565c5e85ebf0fbd01bcfea04064c113",
+  "sources": {
+    "README.md": {
+      "sha256": "e9441c5e0ab5e6ea2fcb8b7361f83decc565c5e85ebf0fbd01bcfea04064c113"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Step-m Eulerian triangle T_m(n,k), note.tex eqs. (boundary),(recurrence):\n-- T_m(n,1)=T_m(n,n)=1 (n ≥ 1) and, for 1<k<n,\n-- T_m(n,k) = (m(n-k)+1) T_m(n-1,k-1) + (m(k-1)+1) T_m(n-1,k).\n-- Values outside the triangle 1 ≤ k ≤ n are set to 0 and never used inside it.\ndef stepEulerT {R : Type*} [CommRing R] (m : R) : ℕ → ℕ → R\n  | 0, _ => 0\n  | n + 1, k =>\n    if k < 1 ∨ n + 1 < k then 0\n    else if k = 1 ∨ k = n + 1 then 1\n    else (m * (((n + 1 : ℕ) : R) - (k : R)) + 1) * stepEulerT m n (k - 1)\n      + (m * ((k : R) - 1) + 1) * stepEulerT m n k\n\n-- Lemma 2 (lem:second): second column positive in even rows for r ≥ 3.\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℝ, 3 ≤ r → ∀ n : ℕ, 2 ≤ n → Even n → 0 < stepEulerT (-r) n 2\n",
+    "state": "preparing",
+    "target_digest": "ae5b7da6f4ad7a401b85ac3d6e48c7e7b669a88deb3bb7170c4d9e71a5f0194f"
+  },
+  "target_id": "proposition"
+}
